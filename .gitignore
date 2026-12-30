@@ -1,0 +1,19 @@
+# 运行产物（个人数据，绝不提交）
+wxcheck_run/
+run/
+*.log
+*.png
+contacts*.csv
+result*.csv
+summary*.csv
+self.txt
+retry.txt
+skip_extra.txt
+
+# 编译产物
+scripts/ocr
+scripts/iph
+__pycache__/
+*.pyc
+
+.DS_Store
