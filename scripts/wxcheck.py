@@ -653,6 +653,11 @@ def summarize(work):
     if deleted:
         print("  已删除名单:", "、".join(r["列表名称"] for r in deleted))
     print("  →", out, flush=True)
+    try:
+        from report import generate_report
+        print("  报告:", generate_report(work), flush=True)
+    except Exception as e:
+        print("  ! 报告生成失败:", e, flush=True)
     return out
 
 

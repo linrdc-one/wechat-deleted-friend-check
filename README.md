@@ -41,6 +41,7 @@ python3 scripts/wxcheck.py summarize --work run
 |---|---|
 | `result.csv` | 逐条原始结果（每测 1 人立即追加并 fsync） |
 | `summary.csv` | 分类汇总：已删除 / 未删除 / 待复核 / 本人 / 未跑 |
+| `report.html` | 静态 HTML 报告（结束自动生成；也可 `python3 scripts/report.py --work run` 重生成）：计数卡片 + 可搜索的已删除名单 |
 | `contacts.csv` | 全量联系人名单（`collect` 生成） |
 | `shots/` | 仅「已删除 / 待复核」保留截图；好友支付确认页不留图 |
 | `self.txt` | 本人微信名/微信号（命中跳过不测） |
@@ -53,6 +54,7 @@ python3 scripts/wxcheck.py summarize --work run
 - `goto_last()` 续跑按拼音索引定位上次位置，不必每轮回顶
 - `retry` 模式只重测 `retry.txt` 里的待复核/跳过者
 - 本人账号（`self.txt`）自动跳过
+- 跑完自动输出 `report.html` 静态报告，浏览器直接打开看已删除名单
 - 安全红线写死：金额未 OCR 确认 `¥0.01` 绝不点转账；支付确认页即关闭返回
 
 ## 免责声明

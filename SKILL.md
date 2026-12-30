@@ -50,6 +50,7 @@ wechat-deleted-friend-check/
 │   ├── wxcheck.py         # Android ADB 版主脚本: preflight / collect / scan / summarize
 │   ├── ocr.swift          # macOS Vision OCR（输出带视觉行号，同一行多段文字可合并）
 │   ├── key.swift          # 按键注入（数字键盘输入 0 / . / 1）
+│   ├── report.py          # 把 summary.csv 渲染成静态 report.html（无第三方依赖）
 │   ├── build_ocr.sh       # swiftc 编译 ocr + iph 两个二进制
 │   └── selfcheck.sh       # 离线自检（无需手机）
 └── references/
@@ -167,6 +168,7 @@ python3 scripts/wxcheck.py summarize --work run
 
 - `result.csv` — 每测一个人追加一行：`列表名称, 资料页名称, 微信号, 状态, 依据, 截图`
 - `summary.csv` — 汇总：`分类, 联系人, 资料页名称, 微信号, 依据`，分类 ∈ 已删除 / 未删除 / 待复核 / 本人 / 未跑
+- `report.html` — 静态报告（每次 `summarize` 或 `scan` 结束自动生成，可单独运行 `python3 scripts/report.py --work run` 重生成）：分类计数卡片 + 可搜索的「已删除好友」表 + 「待复核」表，双击即可用浏览器打开（无外网、无依赖）
 - `contacts.csv` — 全量名单（`collect` 生成）
 - `shots/` — 只保留「已删除 / 待复核」的截图
 - `self.txt` — 本人微信名/微信号（每行一个），命中不测
