@@ -656,7 +656,10 @@ def scan(work, limit=0, retry=False):
     skip |= {norm_name(x) for x in selfs}
     targets = {}
     if retry:
-        for l in open(os.path.join(work, "retry.txt"), encoding="utf-8"):
+        retry_file = os.path.join(work, "retry.txt")
+        if not os.path.exists(retry_file):
+            sys.exit(f"缺少 {retry_file}：每行写一个要重测的联系人名字")
+        for l in open(retry_file, encoding="utf-8"):
             l = l.strip()
             if l:
                 targets[norm_name(l)] = l
@@ -911,6 +914,9 @@ def main():
     ap.add_argument("--work", default="wxcheck_run")
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
+    if args.cmd in ("collect", "scan", "retry") and not (
+            os.path.exists(OCR_BIN) and os.path.exists(IPH)):
+        sys.exit("缺少编译产物 scripts/ocr 或 scripts/iph，先执行: bash scripts/build_ocr.sh")
     os.makedirs(args.work, exist_ok=True)
     find_window()
     if args.cmd == "preflight":

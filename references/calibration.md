@@ -36,9 +36,9 @@ adb -s <serial> exec-out screencap -p > s.png
 
 1. 手动在手机上打开微信，停在要校准的界面
 2. `adb shell exec-out screencap -p > s.png`
-3. `./ocr s.png` 找到目标按钮的文本 / 推断图标位置
+3. `scripts/ocr s.png` 找到目标按钮的文本 / 推断图标位置
 4. `adb shell input tap X Y` 点一下，看是不是点对了
-5. 把确认的坐标写进 `wxcheck.py` 的 `COORD`
+5. 把确认的坐标写进 `scripts/wxcheck.py` 的 `COORD`
 
 ## 关键验证：金额必须是 0.01
 
